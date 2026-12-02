@@ -9,7 +9,7 @@ package does not build or bundle a second copy of Echo or Nexus.
 
 ## Build and run
 
-From a host project that builds Echo (MergeSource or Dockler Inventory):
+From a consuming CMake project that registers Echo and Nexus:
 
 ```sh
 cmake -S . -B build/Debug -DCMAKE_BUILD_TYPE=Debug
@@ -18,7 +18,8 @@ cmake --build build/Debug --target echo --parallel 2
 
 Install `libs/echo/python` in the host's Python environment. In Dockler Inventory,
 `uv sync` does this through the local dependency declared in its `pyproject.toml`.
-The binding finds the nearest host's `build/Debug/lib` directory. For other build
+When checked out at `libs/echo`, the binding finds the nearest CMake host's
+`build/Debug/lib` directory. For other build
 locations, pass `Runtime(library_path=...)` or set `ECHO_LIBRARY` to `libecho.so`,
 `libecho.dylib`, or `echo.dll` as appropriate.
 
@@ -79,7 +80,7 @@ logging from that worker is silenced by Echo C.
 
 ## Migration from Echo Python
 
-The separate `MergeSource-Echo-Python` implementation is replaced by this package.
+The separate pure-Python logging engine is replaced by this binding package.
 The import remains `echo`; install this package in place of the old one.
 
 Levels, context managers, immutable `bind()`/`span()` contexts, sink adapters,
@@ -110,11 +111,6 @@ The native probe verifies both directions: Python and C producers reach both a
 native sink and a Python sink through one shared runtime. Tests also cover
 metadata, standard logging, concurrency, callback failures, and shutdown guards.
 
-From MergeSource, run editor-matched diagnostics after Python changes:
-
-```sh
-python3 tools/scripts/check_python_lsp.py libs/echo/python libs/faustus/python
-```
-
-This uses the active Sublime Ruff and basedpyright configuration and processes
-without changing editor tabs or buffers.
+Run the consuming project's Python diagnostics after changes to the binding,
+including its tests and consumers. See [DIAGNOSTICS.md](DIAGNOSTICS.md) for the
+verification contract; editor integration belongs to the consuming project.

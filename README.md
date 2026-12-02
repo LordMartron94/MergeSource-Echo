@@ -7,7 +7,7 @@ lifecycle ownership.
 Some of the implementation in this library is LLM-generated. Echo is reused
 as a foundational logging core rather than rewritten from scratch.
 
-Echo is the MergeSource asynchronous logging library. Producers copy a
+Echo is an asynchronous logging library. Producers copy a
 bounded record into a Nexus channel; one worker performs filtering, sink
 presentation, and terminal/file I/O. Runtime and sink registries grow
 geometrically, so registering a sink does not depend on a compile-time sink
@@ -35,13 +35,13 @@ records remain blocking.
 
 Restored from archived snapshot `29d1610f7960ec1995554988ffff61a59d203174`.
 The active build uses CMake; `echo.helm` is retained as archived material.
-Consumers link `Echo::Echo`, which propagates Nexus and the archived workspace's
+Consumers link `Echo::Echo`, which propagates Nexus and the library's
 64-character system-label capacity consistently to every ABI consumer.
 
-From the MergeSource root:
+From the consuming CMake project root:
 
 ```sh
-make configure
-make TARGET=echo_tests JOBS=4
+cmake -S . -B build/Debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build/Debug --target echo_tests --parallel 4
 ctest --test-dir build/Debug --output-on-failure -R '^echo_tests$'
 ```
