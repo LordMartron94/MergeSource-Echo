@@ -1,5 +1,9 @@
 # Echo
 
+Python bindings live in [`python/`](python/README.md). They use this library's
+native runtime directly, allowing Python and C producers to share sinks and
+lifecycle ownership.
+
 Some of the implementation in this library is LLM-generated. Echo is reused
 as a foundational logging core rather than rewritten from scratch.
 

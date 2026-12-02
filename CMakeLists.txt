@@ -13,6 +13,10 @@ file(GLOB echo_test_sources CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/*.c"
 )
 if(BUILD_TESTING AND echo_test_sources)
+    add_library(echo_python_probe SHARED python/tests/native_probe.c)
+
+    target_link_libraries(echo_python_probe PRIVATE MergeSource::Options Echo::Echo)
+
     add_executable(echo_tests ${echo_test_sources})
     target_link_libraries(echo_tests PRIVATE MergeSource::Options Echo::Echo)
     add_test(NAME echo_tests COMMAND echo_tests)
