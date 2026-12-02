@@ -7,9 +7,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import Enum, IntEnum
 from types import MappingProxyType
-from typing import TypeAlias
 
-FieldValue: TypeAlias = str | int | float | bool
+type FieldValue = str | int | float | bool
 
 
 class Level(IntEnum):
@@ -92,7 +91,7 @@ class Record:
         )
 
 
-Filter: TypeAlias = Callable[[Record], bool]
+type Filter = Callable[[Record], bool]
 
 
 @dataclass(frozen=True)
