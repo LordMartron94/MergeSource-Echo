@@ -16,8 +16,8 @@ cmake -S . -B build/Debug -DCMAKE_BUILD_TYPE=Debug
 cmake --build build/Debug --target echo --parallel 2
 ```
 
-Install `libs/echo/python` in the host's Python environment. In Dockler Inventory,
-`uv sync` does this through the local dependency declared in its `pyproject.toml`.
+Install `libs/echo/python` in the host's Python environment. A consuming uv
+project can declare it as a local dependency and install it with `uv sync`.
 When checked out at `libs/echo`, the binding finds the nearest CMake host's
 `build/Debug/lib` directory. For other build
 locations, pass `Runtime(library_path=...)` or set `ECHO_LIBRARY` to `libecho.so`,
