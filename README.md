@@ -1,5 +1,7 @@
 # Echo
 
+[Architecture decision index](docs/ADR-INDEX.md)
+
 Some of the implementation in this library is LLM-generated. Echo is reused
 as a foundational logging core rather than rewritten from scratch.
 
