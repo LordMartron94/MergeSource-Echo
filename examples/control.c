@@ -1,5 +1,6 @@
 /*
-Finer control than basic.c: a bounded lossy queue, a system tree with its own levels, spans, structured fields, a custom sink and the statistics.
+Finer control than basic.c: a bounded lossy queue, a system tree with its own levels, spans,
+structured fields, a custom sink and the statistics.
 */
 #include <nexus.h>
 
@@ -10,7 +11,9 @@ static void example_check(NexusError *error) {
     NEXUS_PROGRAM_PANIC_ERROR(error);
 }
 
-/* One line per record: level, system, spans, message, fields. It runs on Echo's worker thread, and a returned error is counted by the runtime. */
+/*
+Summary: prints one record as one line, on Echo's worker thread.
+*/
 static NexusError *example_submit(const EchoRecord *record, void *user_data) {
   NexusError *error;
   EchoField   field;
@@ -68,13 +71,14 @@ int main(void) {
   EchoSink                   *sink;
   EchoField                   bytes;
 
-  /* Never block a producer on a full queue for WARNING and below; ERROR and CRITICAL still wait for room. */
+  /* Never block a producer on a full queue for WARNING and below; ERROR and CRITICAL still wait for
+     room. */
   configuration                   = echo_runtime_configuration_default();
   configuration.queue_capacity    = 64;
   configuration.saturation_policy = EQSP_DROP_NEWEST;
   example_check(echo_runtime_create(&configuration, &runtime));
 
-  /* A level change reaches the systems registered below at that moment, so register the tree first. */
+  /* A level change reaches only the systems already registered below: register the tree first. */
   example_check(echo_runtime_system_register(runtime, "server", NULL, &server));
   example_check(echo_runtime_system_register(runtime, "network", server, &network));
   example_check(echo_runtime_system_register(runtime, "storage", server, &storage));
@@ -96,7 +100,8 @@ int main(void) {
 
   example_check(echo_runtime_start(runtime));
 
-  /* The span and the context field stay on every record until removed; the bytes field is for this call only. */
+  /* The span and the context field stay on every record until removed; the bytes field is for this
+     call only. */
   example_check(echo_context_span_push(network_context, "accept"));
   example_check(echo_context_field_set(network_context, echo_field_uint64_create("request", 17)));
 

@@ -1,7 +1,8 @@
 /*
 The common case: log to the terminal from one system.
 
-Echo's lifecycle is create, register (systems, contexts, sinks), start, log, close, destroy. Sinks can only be registered before the start.
+Echo's lifecycle is create, register (systems, contexts, sinks), start, log, close, destroy. Sinks
+can only be registered before the start.
 */
 #include <nexus.h>
 

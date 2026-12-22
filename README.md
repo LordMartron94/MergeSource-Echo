@@ -34,6 +34,9 @@ Both are built with the tests and run under CTest, which checks their output.
 - [`examples/control.c`](examples/control.c): a bounded lossy queue, a system
   tree with its own levels, spans, fields, a custom sink and statistics.
 
+After the [dependency setup and build](#dependencies-and-build), run them again
+from that parent directory, the one holding `echo` and `nexus`:
+
 ```sh
 ctest --test-dir build --output-on-failure -R '^echo_example_'
 ```
