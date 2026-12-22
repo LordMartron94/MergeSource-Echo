@@ -5,7 +5,7 @@
 Some of the implementation in this library is LLM-generated. Echo is reused
 as a foundational logging core rather than rewritten from scratch.
 
-Echo is the MergeSource asynchronous logging library. Producers copy a
+Echo is an asynchronous logging library. Producers copy a
 bounded record into a Nexus channel; one worker performs filtering, sink
 presentation, and terminal/file I/O. Runtime and sink registries grow
 geometrically, so registering a sink does not depend on a compile-time sink
@@ -29,17 +29,40 @@ The default queue policy blocks when full. `EQSP_DROP_NEWEST` is available for
 applications that explicitly accept lossy ordinary logging; error and critical
 records remain blocking.
 
-## CMake build
+Echo was restored from snapshot `29d1610f7960ec1995554988ffff61a59d203174`.
+The active build uses CMake. The repository retains `echo.helm` for reference.
 
-Restored from archived snapshot `29d1610f7960ec1995554988ffff61a59d203174`.
-The active build uses CMake; `echo.helm` is retained as archived material.
-Consumers link `Echo::Echo`, which propagates Nexus and the archived workspace's
-64-character system-label capacity consistently to every ABI consumer.
+## Dependencies and build
 
-From the MergeSource root:
+On Debian 12, run `sudo apt install build-essential cmake git libssl-dev`.
+Other Linux systems need C and C++ compilers, CMake 3.20+, Git and OpenSSL 3
+development files. Nexus fetches stb, xxHash, BLAKE3 and Argon2 during
+configuration.
+
+Start in a new directory containing this checkout named `echo`.
+Clone the dependencies beside it.
 
 ```sh
-make configure
-make TARGET=echo_tests JOBS=4
-ctest --test-dir build/Debug --output-on-failure -R '^echo_tests$'
+git clone --branch public https://github.com/LordMartron94/MergeSource-Nexus.git nexus
 ```
+
+Save this as `CMakeLists.txt` in the same parent directory.
+
+```cmake
+cmake_minimum_required(VERSION 3.20)
+project(BuildEcho LANGUAGES C)
+include(CTest)
+add_subdirectory(nexus)
+add_subdirectory(echo)
+```
+
+Build from that parent directory.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 2 --target echo
+cmake --build build --parallel 2 --target echo_tests
+ctest --test-dir build --output-on-failure -R '^echo_tests$'
+```
+
+Link `Echo::Echo` to inherit Nexus and the 64-character system label capacity.
