@@ -25,6 +25,19 @@ The normal lifecycle is:
    `echo_warning`, `echo_error`, or `echo_critical`;
 5. flush or close, then destroy the runtime.
 
+## Examples
+
+Both are built with the tests and run under CTest, which checks their output.
+
+- [`examples/basic.c`](examples/basic.c): the common case, logging to the
+  terminal from one system.
+- [`examples/control.c`](examples/control.c): a bounded lossy queue, a system
+  tree with its own levels, spans, fields, a custom sink and statistics.
+
+```sh
+ctest --test-dir build --output-on-failure -R '^echo_example_'
+```
+
 The default queue policy blocks when full. `EQSP_DROP_NEWEST` is available for
 applications that explicitly accept lossy ordinary logging; error and critical
 records remain blocking.
@@ -61,8 +74,8 @@ Build from that parent directory.
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 2 --target echo
-cmake --build build --parallel 2 --target echo_tests
-ctest --test-dir build --output-on-failure -R '^echo_tests$'
+cmake --build build --parallel 2 --target echo_tests echo_example_basic echo_example_control
+ctest --test-dir build --output-on-failure -R '^echo_(tests|example_.*)$'
 ```
 
 Link `Echo::Echo` to inherit Nexus and the 64-character system label capacity.
