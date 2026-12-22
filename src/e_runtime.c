@@ -7,7 +7,7 @@ NEXUS_THREAD_LOCAL EchoRuntime *e_worker_runtime  = NULL;
 NEXUS_THREAD_LOCAL EchoRuntime *e_sending_runtime = NULL;
 
 NexusError *e_echo_error(NexusErrorCode code, const char *message) {
-  return _nexus_program_errors_failure_create(code, "%s", __FILE__, __LINE__, message);
+  return _nexus_program_errors_failure_create(code, __FILE__, __LINE__, "%s", message);
 }
 
 NexusError *e_runtime_capacity_grow(void **array, uint64 *capacity, uint_large element_size) {

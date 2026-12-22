@@ -612,18 +612,18 @@ extern boolean      echo_record_field_get(const EchoRecord *record, uint8 index,
 Summary: logs a message at an explicit level, capturing __FILE__/__LINE__ automatically -- the primitive behind echo_trace..echo_critical.
 See: adr/0003-accept-variadic-macros-as-a-c89-exception
 */
-#define echo_log(context, level, format, ...) echo_message_log_at((context), (level), __FILE__, (uint32)__LINE__, (format), ##__VA_ARGS__)
+#define echo_log(context, level, ...) echo_message_log_at((context), (level), __FILE__, (uint32)__LINE__, __VA_ARGS__)
 
 /*
 Summary: echo_log fixed to one EchoLogLevel each, from least (echo_trace) to most (echo_critical) severe.
 */
-#define echo_trace(context, format, ...)    echo_log((context), ELL_TRACE, (format), ##__VA_ARGS__)
-#define echo_debug(context, format, ...)    echo_log((context), ELL_DEBUG, (format), ##__VA_ARGS__)
-#define echo_info(context, format, ...)     echo_log((context), ELL_INFO, (format), ##__VA_ARGS__)
-#define echo_notice(context, format, ...)   echo_log((context), ELL_NOTICE, (format), ##__VA_ARGS__)
-#define echo_warning(context, format, ...)  echo_log((context), ELL_WARNING, (format), ##__VA_ARGS__)
-#define echo_error(context, format, ...)    echo_log((context), ELL_ERROR, (format), ##__VA_ARGS__)
-#define echo_critical(context, format, ...) echo_log((context), ELL_CRITICAL, (format), ##__VA_ARGS__)
+#define echo_trace(context, ...)    echo_log((context), ELL_TRACE, __VA_ARGS__)
+#define echo_debug(context, ...)    echo_log((context), ELL_DEBUG, __VA_ARGS__)
+#define echo_info(context, ...)     echo_log((context), ELL_INFO, __VA_ARGS__)
+#define echo_notice(context, ...)   echo_log((context), ELL_NOTICE, __VA_ARGS__)
+#define echo_warning(context, ...)  echo_log((context), ELL_WARNING, __VA_ARGS__)
+#define echo_error(context, ...)    echo_log((context), ELL_ERROR, __VA_ARGS__)
+#define echo_critical(context, ...) echo_log((context), ELL_CRITICAL, __VA_ARGS__)
 
 /*
 Summary: registers sink with runtime; only possible before echo_runtime_start. Ownership of sink passes to runtime.
