@@ -82,3 +82,12 @@ ctest --test-dir build --output-on-failure -R '^echo_(tests|example_.*)$'
 ```
 
 Link `Echo::Echo` to inherit Nexus and the 64-character system label capacity.
+
+## API reference
+
+The [API reference](docs/api/README.md) is generated from the public headers. To read it in a browser, run
+this from the Echo directory and open the address it prints. It needs Python 3.9 or later and no packages.
+
+```sh
+python3 docs/api/serve.py
+```
